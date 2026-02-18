@@ -1,0 +1,61 @@
+<!doctype html> 
+<html lang="en"> 
+<head> 
+  <meta charset="utf-8" /> 
+  <meta name="viewport" content="width=device-width,initial-scale=1" /> 
+  <title>Sign Language Live</title> 
+  <link rel="stylesheet" href="styles.css" /> 
+</head> 
+<body> 
+  <div class="app"> 
+    <div class="card"> 
+      <h1>Sign Language Live — Demo</h1> 
+      <div class="video-wrap"> 
+        <video id="video" playsinline autoplay muted></video> 
+        <canvas id="overlay"></canvas> 
+        <div id="subtitle">No hand detected</div> 
+      </div> 
+ 
+      <div class="controls"> 
+        <select id="language"> 
+          <option value="en-US">English</option> 
+          <option value="hi-IN">Hindi</option> 
+          <option value="ta-IN">Tamil</option> 
+        </select> 
+        <button id="startBtn">Start</button> 
+        <button id="stopBtn">Stop</button> 
+      </div> 
+ 
+      <div class="prediction"> 
+        <div id="predLabel">—</div> 
+        <div class="meter"><div id="confFill"></div></div> 
+        <div id="confPercent">0%</div> 
+      </div> 
+ 
+      <div class="sentence-builder"> 
+        <div id="sentenceBox">(empty)</div> 
+        <button id="speakSentence">Speak</button>
+<button id="clearSentence">Clear</button> 
+      </div> 
+ 
+      <canvas id="chart"></canvas> 
+      <div id="camStatus">stopped</div> 
+    </div> 
+ 
+    <div class="card"> 
+      <h3>Demo media</h3> 
+      <audio id="demoAudio" controls> 
+        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-audio/t-rex
+roar.mp3" type="audio/mpeg"> 
+      </audio> 
+    </div> 
+  </div> 
+ 
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script> 
+  <script 
+src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script> 
+  <script 
+src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script> 
+  <script src="script.js"></script> 
+</body> 
+</html>
